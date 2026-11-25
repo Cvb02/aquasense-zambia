@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #fdf3f0;
+  --color-brand-100: #fbe3db;
+  --color-brand-200: #f6c4b4;
+  --color-brand-300: #ef9d87;
+  --color-brand-400: #e57055;
+  --color-brand-500: #d4522f;
+  --color-brand-600: #bf3e1e;
+  --color-brand-700: #a0321a;
+  --color-brand-800: #7d2716;
+  --color-brand-900: #5c1d10;
+}
+
+body { background: #f5f0eb; color: #1c1c1e; -webkit-font-smoothing: antialiased; }
+.leaflet-container { z-index: 0; border-radius: 0.75rem; font-family: inherit; }
+.prose-aqua h1, .prose-aqua h2, .prose-aqua h3 { font-weight: 700; margin: 1.1em 0 0.4em; color: #0f172a; }
+.prose-aqua p { margin: 0.6em 0; line-height: 1.65; }
+.prose-aqua ul, .prose-aqua ol { margin: 0.6em 0 0.6em 1.3em; }
+.prose-aqua ul { list-style: disc; }
+.prose-aqua ol { list-style: decimal; }
+.prose-aqua li { margin: 0.25em 0; line-height: 1.55; }
+.prose-aqua strong { font-weight: 600; color: #0f172a; }

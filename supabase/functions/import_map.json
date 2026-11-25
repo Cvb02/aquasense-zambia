@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "https://esm.sh/@supabase/supabase-js@2.45.4": "https://esm.sh/@supabase/supabase-js@2.45.4",
+    "../_shared/core.ts": "./_shared/core.ts",
+    "../_shared/cors.ts": "./_shared/cors.ts",
+    "../_shared/clients.ts": "./_shared/clients.ts",
+    "../_shared/context.ts": "./_shared/context.ts"
+  }
+}
