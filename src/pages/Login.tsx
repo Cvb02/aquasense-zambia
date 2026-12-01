@@ -28,7 +28,7 @@ export default function Login() {
   const [mode, setMode] = useState<'in' | 'up'>('in');
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const { bind, v } = useFields({ name: '', phone: '', email: '', password: '' });
+  const { bind, v } = useFields({ name: '', phone: '', email: '', password: '', gender: '' });
 
   if (session) return <Navigate to="/" replace />;
 
@@ -40,7 +40,7 @@ export default function Login() {
         await signIn(v.email, v.password);
         toast.success('Welcome back to AquaSense!');
       } else {
-        const r = await signUp(v.email, v.password, v.name, v.phone);
+        const r = await signUp(v.email, v.password, v.name, v.phone, v.gender);
         if (r.needsConfirm) {
           toast.success('Account created! Please check your email to confirm, then sign in.', {
             duration: 8000,
@@ -308,6 +308,22 @@ export default function Login() {
                 </div>
               </>
             )}
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Gender
+                  </label>
+                  <select
+                    required
+                    {...bind('gender')}
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition"
+                  >
+                    <option value="" disabled>Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">

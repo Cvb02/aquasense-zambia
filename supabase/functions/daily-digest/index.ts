@@ -1,6 +1,6 @@
 // Deploy with --no-verify-jwt. Called by pg_cron with x-cron-secret.
 import { cors, json } from '../_shared/cors.ts';
-import { admin, sendEmail, emailShell } from '../_shared/clients.ts';
+import { admin, sendEmail, digestEmail } from '../_shared/clients.ts';
 import { linerStatus } from '../_shared/core.ts';
 
 async function ensureTask(sb: any, userId: string, pondId: string, title: string, detail: string, due: string) {
@@ -43,7 +43,8 @@ Deno.serve(async (req) => {
     if (alerts) lines.unshift(`${alerts} open alert(s) need attention`);
     if (tasks) lines.push(`${tasks} task(s) due or overdue`);
     if (lines.length && pr.notify_digest && pr.email) {
-      const ok = await sendEmail(pr.email, 'Your AquaSense morning checklist', emailShell('Good morning', `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`), pr.full_name);
+      const html = digestEmail(pr.full_name || '', lines, Number(alerts ?? 0), Number(tasks ?? 0));
+      const ok = await sendEmail(pr.email, '🌅 Your AquaSense morning checklist', html, pr.full_name);
       if (ok) sent++;
     }
   }

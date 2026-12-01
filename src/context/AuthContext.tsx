@@ -6,7 +6,7 @@ import type { Profile } from '../types';
 interface AuthState {
   session: Session | null; user: User | null; profile: Profile | null; loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string, name: string, phone: string) => Promise<{ needsConfirm: boolean }>;
+  signUp: (email: string, password: string, name: string, phone: string, gender?: string) => Promise<{ needsConfirm: boolean }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -34,8 +34,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value: AuthState = {
     session, user: session?.user ?? null, profile, loading, refreshProfile,
     signIn: async (email, password) => { const { error } = await supabase.auth.signInWithPassword({ email, password }); if (error) throw error; },
-    signUp: async (email, password, name, phone) => {
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name, phone } } });
+    signUp: async (email, password, name, phone, gender) => {
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name, phone, gender } } });
       if (error) throw error;
       return { needsConfirm: !data.session };
     },

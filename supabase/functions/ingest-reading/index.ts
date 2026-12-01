@@ -1,6 +1,6 @@
 // Deploy with --no-verify-jwt: auth is checked here (user JWT or x-device-key).
 import { cors, json } from '../_shared/cors.ts';
-import { admin, userFrom, sendEmail, emailShell } from '../_shared/clients.ts';
+import { admin, userFrom, sendEmail, alertEmail } from '../_shared/clients.ts';
 import { evaluateReading, RANK } from '../_shared/core.ts';
 
 Deno.serve(async (req) => {
@@ -58,8 +58,8 @@ Deno.serve(async (req) => {
     if (dangers.length) {
       const { data: prof } = await sb.from('profiles').select('email, full_name, notify_email').eq('id', pond.user_id).maybeSingle();
       if (prof?.email && prof.notify_email) {
-        const items = dangers.map((a) => `<li style="margin-bottom:10px"><b>${a.message}</b><br/>What to do: ${a.action}</li>`).join('');
-        const ok = await sendEmail(prof.email, `URGENT: ${pond.name} needs attention`, emailShell(`Urgent alert for ${pond.name}`, `<p>Hello ${prof.full_name || 'farmer'}, a new reading shows danger:</p><ul>${items}</ul>`), prof.full_name);
+        const html = alertEmail(prof.full_name || '', pond.name, dangers.map((a) => ({ message: a.message, action: a.action })));
+        const ok = await sendEmail(prof.email, `🚨 URGENT: ${pond.name} needs attention now`, html, prof.full_name);
         if (ok) await sb.from('alerts').update({ emailed_at: new Date().toISOString() }).in('id', dangers.map((a) => a.id));
       }
     }
