@@ -1,3 +1,4 @@
+@import "./styles/tokens.css";
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
@@ -13,9 +14,27 @@
   --color-brand-700: #a0321a;
   --color-brand-800: #7d2716;
   --color-brand-900: #5c1d10;
+
+  /* Surface & semantic color utilities (reference CSS vars from tokens.css) */
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-bg-token: var(--color-bg);
+  --color-border-token: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-text-token: var(--color-text);
+  --color-sub: var(--color-sub);
+  --color-input-bg: var(--color-input-bg);
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
 }
 
-body { background: #f5f0eb; color: #1c1c1e; -webkit-font-smoothing: antialiased; }
+body { background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
 .leaflet-container { z-index: 0; border-radius: 0.75rem; font-family: inherit; }
 .prose-aqua h1, .prose-aqua h2, .prose-aqua h3 { font-weight: 700; margin: 1.1em 0 0.4em; color: #0f172a; }
 .prose-aqua p { margin: 0.6em 0; line-height: 1.65; }
@@ -24,3 +43,31 @@ body { background: #f5f0eb; color: #1c1c1e; -webkit-font-smoothing: antialiased;
 .prose-aqua ol { list-style: decimal; }
 .prose-aqua li { margin: 0.25em 0; line-height: 1.55; }
 .prose-aqua strong { font-weight: 600; color: #0f172a; }
+
+/* ── Shimmer (skeleton loaders) ─────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.animate-shimmer {
+  animation: shimmer 1500ms ease-in-out infinite;
+  background-size: 200% 100%;
+}
+
+/* ── Fade-in (page route transitions) ───────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 150ms ease forwards;
+}
+
+/* ── Modal enter ─────────────────────────────────────── */
+@keyframes modal-enter {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-modal-enter {
+  animation: modal-enter 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

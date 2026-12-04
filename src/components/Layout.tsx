@@ -8,6 +8,8 @@ import {
   Settings, Sparkles, Store, Waves, X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useWebTheme, type WebTheme } from '../context/ThemeContext';
+import { FadeRoute } from './FadeRoute';
 import { supabase } from '../lib/supabase';
 import { useRows } from '../hooks/data';
 import type { Alert } from '../types';
@@ -33,6 +35,7 @@ const NAV_BOTTOM = [
 
 export default function Layout() {
   const { user, profile, signOut } = useAuth();
+  const { theme, setTheme } = useWebTheme();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const alerts = useRows<Alert>('alerts', ['open'], (q) => q.eq('resolved', false));
@@ -125,27 +128,44 @@ export default function Layout() {
         >
           <LogOut className="h-[18px] w-[18px]" />Sign out
         </button>
+        {/* Theme toggle */}
+        <div className="mt-2 flex gap-1 rounded-xl bg-white/5 p-1">
+          {(['light', 'dark', 'sun'] as WebTheme[]).map((t) => (
+            <button
+              key={t}
+              onClick={() => setTheme(t)}
+              aria-label={`Switch to ${t} theme`}
+              title={`${t} mode`}
+              className={cn(
+                'flex-1 rounded-lg py-1 text-[10px] font-semibold capitalize transition-all duration-150',
+                theme === t ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white',
+              )}
+            >
+              {t === 'sun' ? '☀' : t === 'dark' ? '🌙' : '○'}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] lg:pl-64">
+    <div className="min-h-screen bg-[#f5f0eb] dark:bg-[#0b1220] lg:pl-64 transition-colors duration-200">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-white/5 bg-[#111827] p-4 lg:block">
         {sidebar}
       </aside>
 
       {/* Mobile header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 dark:border-[#243049] bg-white/90 dark:bg-[#141c2e]/90 px-4 py-3 backdrop-blur lg:hidden transition-colors duration-200">
         <Link to="/" className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand-600 text-white">
             <Fish className="h-4 w-4" />
           </span>
-          <span className="text-base font-extrabold text-slate-900">AquaSense</span>
+          <span className="text-base font-extrabold text-slate-900 dark:text-white">AquaSense</span>
         </Link>
         <div className="flex items-center gap-2">
-          <Link to="/alerts" className="relative rounded-xl p-2 text-slate-600">
+          <Link to="/alerts" className="relative rounded-xl p-2 text-slate-600 dark:text-slate-300">
             <Bell className="h-5 w-5" />
             {count > 0 && (
               <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
@@ -153,7 +173,7 @@ export default function Layout() {
               </span>
             )}
           </Link>
-          <button onClick={() => setOpen(true)} className="rounded-xl p-2 text-slate-600">
+          <button onClick={() => setOpen(true)} className="rounded-xl p-2 text-slate-600 dark:text-slate-300">
             <Menu className="h-5 w-5" />
           </button>
         </div>
@@ -186,7 +206,7 @@ export default function Layout() {
       )}
 
       <main className="mx-auto max-w-6xl p-4 sm:p-6">
-        <Outlet />
+        <FadeRoute><Outlet /></FadeRoute>
       </main>
     </div>
   );

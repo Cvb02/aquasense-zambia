@@ -5,6 +5,7 @@ import { densityCheck, evaluateReading, oxygenRisk, worstLevel } from '@core';
 import { useAuth } from '../context/AuthContext';
 import { usePondWeather, useFarm, useSave } from '../hooks/data';
 import { Button, Card, Empty, LEVEL, LevelBadge, Spinner } from '../components/ui';
+import { useCountUp } from '../hooks/useCountUp';
 import { ago, cn, num, todayISO } from '../lib/utils';
 import type { Pond, WaterLog } from '../types';
 
@@ -148,28 +149,29 @@ function StatTile({
   label, value, sub, icon, iconBg, tone,
 }: {
   label: string;
-  value: React.ReactNode;
+  value: number;
   sub?: string;
   icon: React.ReactNode;
   iconBg: string;
   tone?: 'green' | 'blue' | 'amber' | 'purple' | 'red';
 }) {
+  const animated = useCountUp(value, 600);
   const toneColor =
     tone === 'green' ? 'text-emerald-600'
     : tone === 'blue' ? 'text-blue-600'
     : tone === 'amber' ? 'text-amber-600'
     : tone === 'red' ? 'text-red-600'
     : tone === 'purple' ? 'text-purple-600'
-    : 'text-slate-900';
+    : 'text-slate-900 dark:text-[#e5edf7]';
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm flex flex-col gap-3">
+    <div className="rounded-2xl border border-slate-200 dark:border-[#243049] bg-white dark:bg-[#141c2e] px-4 py-4 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3">
       <div className="flex items-start justify-between">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{label}</p>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-[#8ea0b8]">{label}</p>
         <span className={cn('rounded-lg p-1.5', iconBg)}>{icon}</span>
       </div>
       <div>
-        <p className={cn('text-3xl font-extrabold', toneColor)}>{value}</p>
-        {sub && <p className="mt-0.5 text-xs text-slate-500">{sub}</p>}
+        <p className={cn('text-3xl font-extrabold tabular-nums', toneColor)}>{animated}</p>
+        {sub && <p className="mt-0.5 text-xs text-slate-500 dark:text-[#8ea0b8]">{sub}</p>}
       </div>
     </div>
   );
@@ -394,8 +396,8 @@ export default function Dashboard() {
         />
         <StatTile
           label="Fish in Water"
-          value={<>{num(biomass, 0)} <span className="text-lg font-bold">kg</span></>}
-          sub="Estimated biomass live weight"
+          value={Math.round(biomass)}
+          sub={`${num(Math.round(biomass), 0)} kg estimated live weight`}
           icon={<Fish className="h-4 w-4 text-blue-600" />}
           iconBg="bg-blue-50"
           tone="blue"
